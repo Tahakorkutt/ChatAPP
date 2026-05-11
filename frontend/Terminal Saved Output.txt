@@ -1,0 +1,75 @@
+Last login: Tue Sep 16 13:12:02 on ttys013
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+unknown2ecb0923657a:~ ismailtahakorkut$ ssh ubuntu@45.145.22.114
+ubuntu@45.145.22.114's password: 
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-153-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Sep 16 10:19:14 UTC 2025
+
+  System load:  0.12               Processes:             584
+  Usage of /:   8.5% of 992.25GB   Users logged in:       0
+  Memory usage: 4%                 IPv4 address for ens3: 10.0.0.26
+  Swap usage:   0%
+
+
+Expanded Security Maintenance for Applications is not enabled.
+
+10 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+Failed to connect to https://changelogs.ubuntu.com/meta-release-lts. Check your Internet connection or proxy settings
+
+
+Last login: Tue Sep 16 10:12:41 2025 from 212.253.200.191
+ubuntu@back-end:~$ /home/ubuntu/prune_backend.sh
+-bash: /home/ubuntu/prune_backend.sh: No such file or directory
+ubuntu@back-end:~$ chmod +x /home/ubuntu/prune_backend.sh
+chmod: cannot access '/home/ubuntu/prune_backend.sh': No such file or directory
+ubuntu@back-end:~$ crontab -e
+no crontab for ubuntu - using an empty one
+
+Select an editor.  To change later, run 'select-editor'.
+  1. /bin/nano        <---- easiest
+  2. /usr/bin/vim.basic
+  3. /usr/bin/vim.tiny
+  4. /bin/ed
+
+Choose 1-4 [1]: 1
+
+  GNU nano 6.2               /tmp/crontab.WXENhy/crontab *                      
+#!/bin/bash
+
+# Kaç gün öncesine kadar sürümler saklansın
+KEEP_DAYS=7
+
+# Log dosyası
+LOG_FILE="/home/ubuntu/prune_backend.log"
+
+# Back-End versions dizini
+TARGET_DIR="/home/ubuntu/SkystudioBackEnd/versions"
+
+echo "=== Disk Pruning Başladı: $(date) ===" >> $LOG_FILE
+
+# Eski sürüm klasörlerini sil
+find "$TARGET_DIR" -mindepth 1 -maxdepth 1 -type d -mtime +$KEEP_DAYS -exec rm >
+
+echo "Back-End versions dizininde $KEEP_DAYS günden eski klasörler silindi." >>>
+echo "=== Disk Pruning Bitti: $(date) ===" >> $LOG_FILE
+
+
+
+^G Help      ^O Write Out ^W Where Is  ^K Cut       ^T Execute   ^C Location
+^X Exit      ^R Read File ^\ Replace   ^U Paste     ^J Justify   ^/ Go To Line
